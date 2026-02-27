@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aachal - A Special Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Segoe UI', Tahoma, Geneva, Verdana, serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        /* Luxury Gold Overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(78, 42, 132, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: luxuryGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes luxuryGlow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Elegant Gold Dust */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(212,175,55,0.4)"/></svg>') repeat;
+            z-index: -1;
+            animation: goldTwinkle 6s ease-in-out infinite;
+        }
+        
+        @keyframes goldTwinkle {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.35; }
+        }
+
+        /* Floating Particles - Premium Gold */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 10s ease-in-out infinite;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-120px) rotate(180deg); opacity: 0.9; }
+        }
+
+        /* Main Container - Premium Glassmorphism */
+        .container {
+            max-width: 550px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 24px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(212, 175, 55, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 1s ease-out;
+            backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transition: transform 0.1s ease;
+        }
+
+        /* Golden corner accents */
+        .container::before,
+        .container::after {
+            content: '✦';
+            position: absolute;
+            font-size: 1.5em;
+            color: rgba(212, 175, 55, 0.6);
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .container::before {
+            top: -10px;
+            left: 20px;
+        }
+        
+        .container::after {
+            bottom: -10px;
+            right: 20px;
+            animation-delay: 1s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glowing Title - Premium Gold */
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(45deg, #d4af37, #f4e4ba, #d4af37, #f4e4ba);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 25px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated Heart - Golden Glow */
+        .heart-container {
+            margin: 20px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .heart {
+            font-size: 5em;
+            display: inline-block;
+            animation: heartbeat 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Message Text - Elegant */
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            animation: fadeInText 1.5s ease-out;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Special Button - Premium Gold */
+        .happy-btn {
+            background: linear-gradient(45deg, #d4af37, #f4e4ba, #d4af37);
+            background-size: 200% 200%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 18px 45px;
+            font-size: 1.4em;
+            color: #1a1a2e;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 
+                0 10px 30px rgba(212, 175, 55, 0.4),
+                0 0 20px rgba(212, 175, 55, 0.2);
+            animation: btnGlow 2s ease-in-out infinite, btnBounce 1s ease-in-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .happy-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes btnGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2); }
+            50% { box-shadow: 0 10px 50px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.3); }
+        }
+
+        @keyframes btnBounce {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .happy-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6), 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .happy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .happy-btn.clicked {
+            animation: buttonClick 0.3s ease;
+            background: linear-gradient(45deg, #f4e4ba, #d4af37, #f4e4ba);
+        }
+
+        @keyframes buttonClick {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        /* Confetti Container */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle Effects */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkle 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Happy Message Popup - Premium */
+        .happy-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(22, 33, 62, 0.98) 100%);
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(212, 175, 55, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 2000;
+            text-align: center;
+            animation: popup 0.5s ease-out forwards;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            backdrop-filter: blur(20px);
+        }
+
+        @keyframes popup {
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .happy-message h2 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #d4af37, #f4e4ba, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .happy-message p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: rgba(212, 175, 55, 0.7);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #d4af37;
+        }
+
+        /* Floating Emojis - Golden */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2.5em;
+            animation: floatUp 2.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 999;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            50% { transform: translateY(-250px) scale(1.3); opacity: 1; }
+            100% { transform: translateY(-500px) scale(0); opacity: 0; }
+        }
+
+        /* Golden signature */
+        .signature {
+            font-size: 1.2em;
+            margin-top: 30px;
+            background: linear-gradient(90deg, #d4af37, #f4e4ba, #d4af37, #f4e4ba);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s linear infinite;
+            background-size: 200% auto;
+            letter-spacing: 2px;
+        }
+
+        @keyframes rainbow {
+            to { background-position: 200% center; }
+        }
+
+        /* Stars - Golden */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: #d4af37;
+            font-size: 1.3em;
+            animation: twinkle 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.8));
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Premium aurora effect */
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: auroraMove 15s ease-in-out infinite;
+        }
+
+        .aurora-blob:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: rgba(212, 175, 55, 0.3);
+            top: -100px;
+            left: -100px;
+        }
+
+        .aurora-blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: rgba(78, 42, 132, 0.3);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .aurora-blob:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 71, 87, 0.2);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes auroraMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(-50px, -30px) scale(1.05); }
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 20px 15px;
+                border-radius: 16px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                letter-spacing: 1px;
+                margin-bottom: 15px;
+            }
+
+            .heart {
+                font-size: 3.5em;
+            }
+
+            p {
+                font-size: 1em;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+            .happy-btn {
+                padding: 14px 30px;
+                font-size: 1.1em;
+                margin-top: 15px;
+            }
+
+            .signature {
+                font-size: 1em;
+                margin-top: 20px;
+            }
+
+            .container::before,
+            .container::after {
+                font-size: 1em;
+            }
+
+            .container::before {
+                top: -5px;
+                left: 10px;
+            }
+
+            .container::after {
+                bottom: -5px;
+                right: 10px;
+            }
+
+            .happy-message {
+                width: 90%;
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .happy-message h2 {
+                font-size: 1.5em;
+            }
+
+            .happy-message p {
+                font-size: 1em;
+            }
+
+            .particle {
+                font-size: 1rem;
+            }
+
+            .floating-emoji {
+                font-size: 1.8em;
+            }
+
+            .aurora-blob:nth-child(1) {
+                width: 250px;
+                height: 250px;
+            }
+
+            .aurora-blob:nth-child(2) {
+                width: 200px;
+                height: 200px;
+            }
+
+            .aurora-blob:nth-child(3) {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .heart {
+                font-size: 3em;
+            }
+
+            p {
+                font-size: 0.9em;
+            }
+
+            .happy-btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+
+            .happy-message {
+                padding: 20px 15px;
+            }
+
+            .happy-message h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles - Premium -->
+    <div class="particles" id="particles">
+        <div class="particle" style="left: 5%; animation-delay: 0s;">✨</div>
+        <div class="particle" style="left: 15%; animation-delay: 1s;">💫</div>
+        <div class="particle" style="left: 25%; animation-delay: 2s;">🌟</div>
+        <div class="particle" style="left: 35%; animation-delay: 0.5s;">⭐</div>
+        <div class="particle" style="left: 45%; animation-delay: 1.5s;">💝</div>
+        <div class="particle" style="left: 55%; animation-delay: 2.5s;">💖</div>
+        <div class="particle" style="left: 65%; animation-delay: 0.8s;">🌹</div>
+        <div class="particle" style="left: 75%; animation-delay: 1.8s;">💕</div>
+        <div class="particle" style="left: 85%; animation-delay: 3s;">❤️</div>
+        <div class="particle" style="left: 95%; animation-delay: 0.3s;">💗</div>
+    </div>
+
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Aurora Background -->
+    <div class="aurora">
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>✨ Dear Aachal ✨</h1>
+        
+        <div class="heart-container">
+            <span class="heart">🌹</span>
+        </div>
+
+        <p>Aachal, I know you're going through a tough time right now. But remember - you're incredibly special to me. Your smile lights up the world! 🌟 You're a beacon of kindness and warmth, and your presence makes everything brighter. I admire your courage and the way you face challenges with grace.</p>
+
+        <p>Don't let these feelings win. You're stronger than you know, and I'm always here for you. Better days are ahead! 💪 Remember, you've overcome so much before, and this too shall pass. You're resilient, talented, and full of potential. Believe in yourself, because I believe in you wholeheartedly.</p>
+
+        <p>Click the button below - I have something special waiting for you! 🎉 Let's turn this moment into a celebration of your amazing spirit. You're loved, valued, and capable of incredible things. Keep shining, my friend! ✨</p>
+
+        <button class="happy-btn" onclick="makeMeHappy()">
+            ✨ I'm Feeling Happy Now! ✨
+        </button>
+
+        <button class="happy-btn" onclick="boostMood()">
+            🌟 Boost My Mood 🌟
+        </button>
+
+        <button class="happy-btn" onclick="sayThankYou()">
+            💝 Thank You! 💝
+        </button>
+
+        <div class="signature">With love & warm hugs, 💝<br>Your Special Friend</div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Happy Message Popup -->
+    <div class="happy-message" id="happyMessage">
+        <span class="close-btn" onclick="closeMessage()">&times;</span>
+        <h2>🎊 YAY! You're Happy! 🎊</h2>
+        <p>That's the smile I wanted to see! 😊</p>
+        <p style="margin-top: 15px; font-size: 1.1em;">Remember: You are loved, you are valued, and you are AMAZING! 💖</p>
+        <p style="margin-top: 20px; font-size: 2em;">🌟✨💫🎉💕</p>
+    </div>
+
+    <!-- Mood Boost Popup -->
+    <div class="happy-message" id="moodMessage">
+        <span class="close-btn" onclick="closeMoodMessage()">&times;</span>
+        <h2>🌟 Mood Boosted! 🌟</h2>
+        <p>Your mood is soaring high! 🚀</p>
+        <p style="margin-top: 15px; font-size: 1.1em;">Remember: Every day is a new opportunity to shine! You're capable of amazing things! 💪</p>
+        <p style="margin-top: 20px; font-size: 2em;">🎈🎉🥳😄🌈</p>
+    </div>
+
+    <!-- Thank You Popup -->
+    <div class="happy-message" id="thankYouMessage">
+        <span class="close-btn" onclick="closeThankYouMessage()">&times;</span>
+        <h2>💝 Thank You So Much! 💝</h2>
+        <p>Your smile made my day! 🌟</p>
+        <p style="margin-top: 15px; font-size: 1.1em;">You mean the world to me! I'm so grateful to have you in my life. 🙏</p>
+        <p style="margin-top: 15px; font-size: 1.1em;">Keep being the amazing person you are! You light up every room you walk into! ✨</p>
+        <p style="margin-top: 20px; font-size: 2em;">💖🌹💕❤️🌟✨</p>
+    </div>
+
+    <script>
+        // Condition to prevent multiple rapid clicks
+        let isAnimating = false;
+
+        // Create twinkling stars - Golden
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starEmojis = ['✨', '💫', '🌟', '⭐'];
+            
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2.5 + 's';
+                star.style.fontSize = (Math.random() * 0.8 + 0.8) + 'em';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Main function to make user happy!
+        function makeMeHappy() {
+            // Condition: Prevent multiple clicks while animation is running
+            if (isAnimating) {
+                return; // Exit if already animating
+            }
+            
+            // Set animation flag to true
+            isAnimating = true;
+            
+            // Add click animation to button
+            const btn = event.target;
+            btn.classList.add('clicked');
+            setTimeout(() => btn.classList.remove('clicked'), 300);
+            
+            // Create confetti explosion
+            createConfetti();
+            
+            // Create floating emojis
+            createFloatingEmojis();
+            
+            // Show the happy message popup
+            const happyMessage = document.getElementById('happyMessage');
+            happyMessage.style.display = 'block';
+            
+            // Play celebration sound (optional - browser will handle it)
+            celebrate();
+            
+            // Reset condition after animation completes (3 seconds)
+            setTimeout(() => {
+                isAnimating = false;
+            }, 3000);
+        }
+
+        // Create colorful confetti - Premium Gold
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#d4af37', '#f4e4ba', '#ffd700', '#ff6b6b', '#ff9ff3', '#48dbfb', '#feca57', '#ff69b4'];
+            const confettiCount = 150;
+
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.boxShadow = '0 0 10px rgba(212, 175, 55, 0.5)';
+                    container.appendChild(confetti);
+
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 15);
+            }
+        }
+
+        // Create floating celebration emojis - Premium
+        function createFloatingEmojis() {
+            const emojis = ['🎉', '🎊', '🥳', '🎈', '🌟', '💖', '✨', '💫', '😊', '😄', '❤️', '💕', '💝', '⭐'];
+            
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'floating-emoji';
+                    emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 80 + 10 + '%';
+                    emoji.style.top = '50%';
+                    emoji.style.fontSize = (Math.random() * 1.5 + 1.8) + 'em';
+                    document.body.appendChild(emoji);
+
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 2500);
+                }, i * 80);
+            }
+        }
+
+        // Close the happy message
+        function closeMessage() {
+            const happyMessage = document.getElementById('happyMessage');
+            happyMessage.style.display = 'none';
+        }
+
+        // Boost mood function
+        function boostMood() {
+            if (isAnimating) {
+                return;
+            }
+            isAnimating = true;
+            
+            // Add click animation to button
+            const btn = event.target;
+            btn.classList.add('clicked');
+            setTimeout(() => btn.classList.remove('clicked'), 300);
+            
+            createConfetti();
+            createFloatingEmojis();
+            const moodMessage = document.getElementById('moodMessage');
+            moodMessage.style.display = 'block';
+            celebrate();
+            setTimeout(() => {
+                isAnimating = false;
+            }, 3000);
+        }
+
+        // Close the mood message
+        function closeMoodMessage() {
+            const moodMessage = document.getElementById('moodMessage');
+            moodMessage.style.display = 'none';
+        }
+
+        // Say thank you function
+        function sayThankYou() {
+            if (isAnimating) {
+                return;
+            }
+            isAnimating = true;
+            
+            // Add click animation to button
+            const btn = event.target;
+            btn.classList.add('clicked');
+            setTimeout(() => btn.classList.remove('clicked'), 300);
+            
+            createConfetti();
+            createFloatingEmojis();
+            const thankYouMessage = document.getElementById('thankYouMessage');
+            thankYouMessage.style.display = 'block';
+            celebrate();
+            setTimeout(() => {
+                isAnimating = false;
+            }, 3000);
+        }
+
+        // Close the thank you message
+        function closeThankYouMessage() {
+            const thankYouMessage = document.getElementById('thankYouMessage');
+            thankYouMessage.style.display = 'none';
+        }
+
+        // Celebration function
+        function celebrate() {
+            // Add some extra visual effects
+            document.body.style.animation = 'none';
+            setTimeout(() => {
+                document.body.style.animation = 'celebrate 0.5s ease';
+            }, 10);
+        }
+
+        // Add celebrate animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes celebrate {
+                0%, 100% { transform: scale(1); }
+                25% { transform: scale(1.02) rotate(-1deg); }
+                75% { transform: scale(1.02) rotate(1deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize stars on load
+        createStars();
+
+        // Add particle movement on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (e.clientX - window.innerWidth / 2) * speed * 0.01;
+                const y = (e.clientY - window.innerHeight / 2) * speed * 0.01;
+                particle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            // Add 3D tilt effect to container
+            const container = document.querySelector('.container');
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / centerY * 10;
+            const rotateY = (centerX - x) / centerX * 10;
+            container.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+    </script>
+</body>
+</html>
